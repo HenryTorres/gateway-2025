@@ -1,0 +1,28 @@
+@host = http://localhost:8080
+
+GET {{host}}/products HTTP/1.1
+###
+
+GET {{host}}/products/3 HTTP/1.1
+###
+
+POST {{host}}/products HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Leche Laive",
+    "price": 10.90
+}
+###
+
+PUT {{host}}/products/1 HTTP/1.1
+Content-Type: application/json
+
+{
+    "id": 1,
+    "name": "Bebida gasificada Fanta"
+}
+###
+
+DELETE {{host}}/products/6 HTTP/1.1
+###
