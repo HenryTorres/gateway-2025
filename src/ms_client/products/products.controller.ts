@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, Delete, Get, Inject, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Delete, Get, HttpException, Inject, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { ClientProxy } from '@nestjs/microservices';
 import { catchError } from 'rxjs';
 import { ProductCreateDTO } from './dtos/product.create.dto';
@@ -17,7 +17,7 @@ export class ProductsController {
         return this.clientProducts.send({ cmd: 'products.findall' }, {})
             .pipe(
                 catchError((err) => {
-                    throw new BadRequestException(err)
+                    throw new HttpException(err.message, err.status)
                 })
             );
     }
@@ -27,7 +27,7 @@ export class ProductsController {
         return this.clientProducts.send({ cmd: 'products.findone' }, { id })
             .pipe(
                 catchError((err) => {
-                    throw new BadRequestException(err)
+                    throw new HttpException(err.message, err.status)
                 })
             );
     }
@@ -37,7 +37,7 @@ export class ProductsController {
         return this.clientProducts.send({ cmd: 'products.create' }, productsCreateDTO)
             .pipe(
                 catchError((err) => {
-                    throw new BadRequestException(err)
+                    throw new HttpException(err.message, err.status)
                 })
             );
     }
@@ -50,7 +50,7 @@ export class ProductsController {
         return this.clientProducts.send({ cmd: 'products.update' }, productsUpdateDTO)
             .pipe(
                 catchError((err) => {
-                    throw new BadRequestException(err)
+                    throw new HttpException(err.message, err.status)
                 })
             );
     }
@@ -60,7 +60,7 @@ export class ProductsController {
         return this.clientProducts.send({ cmd: 'products.delete' }, { id })
             .pipe(
                 catchError((err) => {
-                    throw new BadRequestException(err)
+                    throw new HttpException(err.message, err.status)
                 })
             );
     }

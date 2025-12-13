@@ -3,7 +3,7 @@
 GET {{host}}/products HTTP/1.1
 ###
 
-GET {{host}}/products/3 HTTP/1.1
+GET {{host}}/products/5 HTTP/1.1
 ###
 
 POST {{host}}/products HTTP/1.1
@@ -15,14 +15,14 @@ Content-Type: application/json
 }
 ###
 
-PUT {{host}}/products/1 HTTP/1.1
+PUT {{host}}/products/125 HTTP/1.1
 Content-Type: application/json
 
 {
-    "id": 1,
-    "name": "Bebida gasificada Fanta"
+    "id": 125,
+    "name": "Leche Laive"
 }
 ###
 
-DELETE {{host}}/products/6 HTTP/1.1
+DELETE {{host}}/products/5 HTTP/1.1
 ###
